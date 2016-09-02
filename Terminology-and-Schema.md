@@ -1,0 +1,34 @@
+To provided a consistent experience for developers and users alike, a common vocabulary should be used to refer to the various components of Synthea. The application can be mentally divided into two parts: the **UI Board** and the **Sound Board**
+
+### The UI Board
+From the user's perspective, Synthea has the following hierarchy:
+
+```
+- Application
+  | - Project
+    | - Page
+      | - Section
+        | - Cue
+```
+
+### The Sound Board
+From the sound mixing and playback perspective, Synthea has the following hierarchy:
+
+```
+- Mixer
+  | - Subgroup
+    | - Channel
+      | - Player
+      | - Media
+```
+
+The ***MIXER*** is the master controller for audio playback, and Synthea only has one (though it is re-instantiated for each project load). Global-level actions, like stopping all playback, are handled at the Mixer level, as are user-indifferent actions (like playing a cue).
+
+A ***SUBGROUP*** is a collection of channels that correspond to a single "type" of cue, such as music, rain, jungle noises, or background ambience. The Mixer can have as many Subgroups as are required for a given board, though only two are instantiated by default: music and common. Each Subgroup is responsible for creating and managing its own Channels, and works as an intermediary between the "type-indifferent" Mixer and the "type-specific" Channels.
+
+A ***CHANNEL*** is a vehicle for the playback of a single Media Cue. While a Channel may only have a single object of Media at any time, Channels are re-used over the course of the application's runtime. When assigned an object of Media, a Channel instantiates and provides a wrapper around a Player object and ties the Player and Media together. The Channel's public methods may be called to interact with the media playback, which protects the rest of the application from changes in the Player object.
+
+A ***PLAYER*** is an object directly responsible for feeding audio streams to the system audio processor. In the current version of Synthea (0.1.0), a Player is an instance of a Howl object from the Howler.js library. All interaction with a Player is handled through the Channel, and as such the Player is never exposed directly to the rest of the application.
+
+A ***MEDIA*** object is the argument passed to trigger the queuing and/or playback of audio on the board. The only point of convergence between the **Sound Board** and the **UI Board**, a Media object is a Cue object. While the names could be used interchangeably, using the word 'Media' helps to identify the Cue's specific use when bound to a Channel and Player (as opposed to any arbitrary Cue in the Project). The word 'Media' also helps to mitigate homonymic confusion when referring to cues queuing or a list of queued cues.
+

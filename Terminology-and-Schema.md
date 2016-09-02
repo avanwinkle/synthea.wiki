@@ -9,6 +9,7 @@ From the user's perspective, Synthea has the following hierarchy:
     | - Page
       | - Section
         | - Cue
+          | - Sources
 ```
 
 The ***APPLICATION*** is the top level software, or Synthea itself. It manages everything the user engages with.
@@ -19,7 +20,9 @@ A ***PAGE*** is the highest level of Cue organization within a Project, and repr
 
 A ***SECTION*** is a lower level of Cue organization within a Page, and represents a minor stylistic, tonal, or thematic grouping. Each Section is tied to a specific Page, and is displayed when that Page is selected in the Application. A Section has a unique **name** and contains an arbitrary number of Cues, though a given Cue can exist simultaneously in any number of Sections.
 
-A ***CUE*** is the building block of Synthea, and represents a media file (or files) that can be queued or played. A Cue has numerous configuration options, including a name, a loop toggle, a list of Sections it appears in, and one or more source media files. When a Cue with multiple media files is activated, a non-sequential random selection will designate a different file to play with each activation.
+A ***CUE*** is the building block of Synthea, and represents a media file (or files) that can be queued or played. A Cue has numerous configuration options, including a name, a loop toggle, a list of Sections it appears in, and an array of Sources with one or more media files.
+
+The ***SOURCES*** are the names of media files that can be found in the Project's `/audio` folder. At least one file is required for a Cue to be playable. When a Cue with multiple Sources is played, a non-sequential random selection will designate a different file to play each time.
 
 ### The Sound Board
 From the sound mixing and playback perspective, Synthea has the following hierarchy:
